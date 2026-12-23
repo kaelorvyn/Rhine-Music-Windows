@@ -1,19 +1,16 @@
 # 莱茵音乐 · Android
 
-手机版安装包下载分支。这里只发布安装包的下载入口、更新说明和文件校验值，不发布应用源码、授权文件或模块。
+这里保留手机版的版本说明和校验记录，不发布后端源码。
 
-## 下载
+## 版本记录
 
-| 版本 | 安装包 | 更新说明 |
-| --- | --- | --- |
-| 0.1.6（最新手机版） | [Android arm64-v8a APK](https://github.com/kaelorvyn/Rhine-Music-Windows/releases/download/android-v0.1.6/Rhine-Music-0.1.6-Android-arm64-v8a.apk) | [查看](0.1.6.md) |
-| 0.1.5（历史版） | [Android arm64-v8a APK](https://github.com/kaelorvyn/Rhine-Music-Windows/releases/download/android-v0.1.5/Rhine-Music-0.1.5-Android-arm64-v8a.apk) | [查看](0.1.5.md) |
+- [Android 0.1.6](https://github.com/kaelorvyn/Rhine-Music-Windows/releases/tag/android-v0.1.6)：可选更新。
+- [Android 0.1.5](https://github.com/kaelorvyn/Rhine-Music-Windows/releases/tag/android-v0.1.5)：历史版本。
 
-0.1.6 为可选更新，可以跳过。应用内检查更新仍使用原有手机更新通道。
+**安装和升级请通过应用内检查更新获取。** GitHub 本页不再提供原安装包下载附件。
 
-## 安装
+- [0.1.6 更新说明](0.1.6.md)
+- [0.1.5 更新说明](0.1.5.md)
+- [历史文件校验记录](SHA256SUMS.txt)
 
-- 适用于 Android arm64-v8a。
-- 已有 0.1.5 的用户可直接尝试覆盖安装 0.1.6，保留用户数据。
-- 后台运行和锁屏媒体卡片仍受手机系统设置影响。
-- 如需校验安装包，参见 [SHA256SUMS.txt](SHA256SUMS.txt)。
+源码公开规则：所有手机版均不公开后端源码；只发布经检查的前端内容。Windows 的旧版历史开源标签遵循主分支说明。
