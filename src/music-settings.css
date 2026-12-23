@@ -1,0 +1,356 @@
+.music-panel-scrim.settings-scrim {
+  padding: 0;
+  backdrop-filter: none;
+  background: var(--page-bg);
+}
+.music-panel.settings-window {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  grid-template-rows: 126px minmax(0, 1fr);
+  background: var(--page-bg);
+}
+.settings-window > .panel-heading {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  padding: 58px 28px 24px;
+  background: var(--surface);
+}
+.settings-window .panel-heading small { display: none; }
+.settings-window .panel-heading h2 { margin: 0; font-size: 25px; font-weight: 600; }
+.settings-window .panel-heading > button {
+  position: absolute;
+  right: 28px;
+  top: 45px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  z-index: 1;
+}
+.settings-window .panel-heading > button:hover { background: var(--surface); color: var(--ink); }
+.settings-sidebar {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--surface);
+}
+.settings-search {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+}
+.settings-search input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 3%, transparent);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+.settings-search input::placeholder { color: var(--muted); }
+.settings-search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.settings-search-empty {
+  margin: 10px 2px 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.settings-navigation {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 16px 24px;
+  overflow: auto;
+}
+.settings-navigation button {
+  text-align: left;
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.settings-navigation button:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.settings-navigation button[aria-current="page"] { color: var(--ink); background: color-mix(in srgb, var(--ink) 9%, transparent); font-weight: 600; }
+.settings-navigation button:last-child { margin-top: auto; }
+.settings-window > #panel-body {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  padding: 62px clamp(32px, 5vw, 88px) 48px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.settings-page { max-width: 860px; margin: 0 auto; }
+.settings-page[hidden] { display: none; }
+.settings-page > h2, .settings-library-heading { font-size: 23px; font-weight: 600; margin: 0 48px 30px 0; }
+.settings-page > .panel-section { margin: 0; padding: 24px 0; border-top: 1px solid var(--line); }
+.settings-page > .panel-section > h3 { font-size: 14px; margin: 0 0 16px; }
+.settings-page .settings-row { min-height: 48px; gap: 24px; margin: 0; }
+.settings-page .settings-row > span { font-size: 13px; }
+.settings-page .settings-row input[type="checkbox"] {
+  appearance: none;
+  flex-shrink: 0;
+  width: 36px;
+  height: 20px;
+  border: 0;
+  border-radius: 20px;
+  position: relative;
+  cursor: pointer;
+  background: color-mix(in srgb, var(--ink) 23%, transparent);
+}
+.settings-page .settings-row input[type="checkbox"]::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  top: 3px;
+  left: 3px;
+  border-radius: 50%;
+  background: var(--page-bg);
+}
+.settings-page .settings-row input[type="checkbox"]:checked { background: var(--accent); }
+.settings-page .settings-row input[type="checkbox"]:checked::after { left: 19px; }
+.settings-page .settings-row input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.settings-page .quality-settings { margin: 20px 0; }
+.settings-page .quality-grid { gap: 16px 24px; }
+.settings-page select, .settings-page textarea, .settings-window #music-roots { border-radius: 10px; }
+.settings-page .theme-cards button { border-radius: 12px; overflow: hidden; }
+.settings-page button:focus-visible, .settings-navigation button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.settings-page .text-button { margin-right: 16px; }
+.feedback-description { min-height: 124px; }
+.feedback-diagnostics { margin: 20px 0; }
+.feedback-diagnostics summary { color: var(--muted); font-size: 12px; cursor: pointer; }
+.settings-page .feedback-report { margin-top: 14px; height: 230px; font-family: Consolas, monospace; font-size: 11px; user-select: text; }
+.settings-page .feedback-status { min-height: 1.7em; font-size: 12px; color: var(--muted); }
+.settings-page .feedback-address { font-size: 14px; color: var(--ink); }
+.settings-page .primary-button { border-radius: 8px; }
+@media (max-width: 760px) {
+  .music-panel.settings-window { grid-template-columns: 180px minmax(0, 1fr); }
+  .settings-window > .panel-heading { padding-left: 22px; }
+  .settings-navigation { padding-inline: 10px; }
+  .settings-window > #panel-body { padding: 62px 24px 32px; }
+  .settings-page .quality-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 540px) {
+  .music-panel.settings-window { grid-template-columns: minmax(0, 1fr); grid-template-rows: 100px auto minmax(0, 1fr); }
+  .settings-window > .panel-heading { padding-top: 48px; }
+  .settings-sidebar { grid-column: 1; grid-row: 2; }
+  .settings-search { padding: 10px 12px 8px; }
+  .settings-navigation { flex-direction: row; flex-wrap: wrap; padding: 8px 16px; }
+  .settings-navigation button { padding: 10px 12px; }
+  .settings-navigation button:last-child { margin-top: 0; }
+  .settings-window > #panel-body { grid-column: 1; grid-row: 3; padding: 24px 20px; }
+  .settings-page .settings-row { flex-wrap: wrap; gap: 12px; }
+}
+@media (forced-colors: active) {
+  .settings-page .settings-row input[type="checkbox"] { appearance: auto; }
+  .settings-page .settings-row input[type="checkbox"]::after { display: none; }
+}
+
+
+.pool-connectivity:empty { display: none; }
+.pool-connectivity { margin: 14px 0 0; }
+.pool-connectivity-note { margin: 0; color: var(--muted); font-size: 12px; }
+
+/* 签名失败提示：比普通状态更醒目，但不用刺眼的红色 */
+.pool-sign-note {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  border-left: 2px solid var(--muted, #7f8a91);
+  color: var(--muted, #5c676e);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.pool-connectivity-title {
+  margin: 14px 0 6px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+.pool-connectivity-list { margin: 0; padding: 0; list-style: none; }
+.pool-connectivity-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.pool-connectivity-list li:last-child { border-bottom: 0; }
+.pool-target { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pool-meter {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.pool-connectivity-list li.pool-miss .pool-meter { color: var(--ink); opacity: .55; }
+
+/* ── 自定义音源管理 ─────────────────────────────────────── */
+.lx-sources-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 14px; }
+.lx-sources-progress { margin: 0 0 14px; color: var(--muted); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.lx-sources-list { margin: 0; padding: 0; list-style: none; }
+.lx-source-row {
+  display: grid;
+  /* meter 列原来是 92px 死值，状态文字加长（「182ms · master · 酷我」）后
+     直接溢出压到「停用」按钮上。改成按内容伸缩、可收缩省略。 */
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content) 66px 66px 66px;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.lx-source-row:last-child { border-bottom: 0; }
+.lx-source-row.lx-source-off .lx-source-name { color: var(--muted); }
+.lx-source-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lx-source-meter {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+.lx-source-row .text-button {
+  /* margin 归零：全局 .settings-page .text-button 的 16px 右外边距在 66px
+     的网格列里装不下，按钮会溢出列、两个挤在一起。列间间距由 gap: 12px 出。 */
+  margin: 0;
+  min-width: 66px;
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.lx-source-row .text-button[disabled] { opacity: .35; cursor: default; }
+@media (max-width: 1000px) {
+  .lx-source-row { grid-template-columns: repeat(3, minmax(66px, 1fr)); gap: 8px 12px; padding: 10px 0; }
+  .lx-source-name { grid-column: 1 / -1; }
+  .lx-source-meter { grid-column: 1 / -1; text-align: left; }
+}
+
+/* ── 自带音源折叠组：我们提供的音源收纳成一行，用户自加的留在外面 ── */
+.lx-source-group { border-bottom: 1px solid var(--line); }
+.lx-source-group:last-child { border-bottom: 0; }
+.lx-source-group-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.lx-source-group-head:hover { color: color-mix(in srgb, var(--ink) 75%, var(--accent)); }
+.lx-source-group-chevron {
+  flex: 0 0 12px;
+  width: 12px;
+  color: var(--muted);
+}
+.lx-source-group-title { flex: 1; }
+.lx-source-group-meta {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.lx-source-group-list { margin: 0; padding: 0; list-style: none; }
+.lx-source-group-list .lx-source-row:last-child { border-bottom: 0; }
+.lx-source-group-list .lx-source-row:first-child { border-top: 1px solid var(--line); }
+.lx-sources-count { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+
+/* ── 控件统一尺度（2026-10-24）────────────────────────────────
+   同一屏出现过三种字号：下拉继承 body 16px（「独显适配 · 增强」大一号）、
+   文字按钮 11px、标签 13px；按钮高度还分 28px / 35px 两档，并排就是
+   「一大一小」。这里定死一档：字号 13px、控件高 32px，下拉值在框内居中。 */
+.settings-page .settings-row > span,
+.settings-page .quality-control > span {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.settings-page .settings-row select,
+.settings-page .quality-control select,
+.settings-page .quality-settings select {
+  box-sizing: border-box;
+  position: relative;
+  /* 不定死 height：死高会让文字顶对齐。上下对称内边距让盒子自己包住文字，
+     天然居中，高度仍落在 ~32px 与按钮一致。左右也对称（32px），
+     文字才能相对整个框居中；右侧空间留给钉死的小箭头。 */
+  padding: 7px 32px;
+  font-size: 13px;
+  line-height: 1.35;
+  min-height: 32px;
+}
+/* base-select 把 select 变成按钮语义的盒子，要显式垂直居中才不偏上。
+   文字在框内居中，小箭头绝对定位钉在最右（inline-flex：盒子贴内容宽度）。 */
+@supports (appearance: base-select) {
+  .settings-page .settings-row select,
+  .settings-page .quality-control select,
+  .settings-page .quality-settings select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .settings-page .settings-row select::picker-icon,
+  .settings-page .quality-control select::picker-icon,
+  .settings-page .quality-settings select::picker-icon {
+    position: absolute;
+    right: 12px;
+    margin: 0;
+  }
+}
+.settings-page .text-button,
+.settings-page .primary-button {
+  min-height: 32px;
+  font-size: 13px;
+}
+.settings-page .primary-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 22px !important;
+}
+/* 独立按钮块跟在输入行后面时（「清理缓存」），留出呼吸距离而不是贴着。 */
+.settings-page .settings-row + .text-button { margin-top: 10px; }
+
+/* ── 键盘操作（设置 · 播放）────────────────────────────────────
+   右侧是「当前键位」按钮，直接用 .text-button，跟本页其它按钮同款。
+   两处必须覆盖：
+   1. `.settings-page .text-button` 有 16px 右外边距（并排按钮靠它拉开），
+      在行里会把 8 个键位推得参差不齐 —— 这里清零，改用 margin-left:auto 靠右。
+   2. 按钮宽度随文案变（↑ 窄、Page Up 宽），给个统一最小宽 + 居中，
+      箭头才排得成一竖列。 */
+.settings-page .shortcut-row > .shortcut-binding {
+  margin: 0 0 0 auto;
+  min-width: 72px;
+  justify-content: center;
+}
+/* 录制中：换个边框色提示「正在等按键」，形状尺寸不变。 */
+.settings-page .shortcut-binding[data-recording="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.graphics-preparation{position:fixed;inset:110px 0 0;z-index:9999;background:var(--boot-bg-root,#e8e5e1);display:grid;place-items:center;text-align:center;color:var(--boot-ink,#232520)}.graphics-preparation strong{font-size:32px;letter-spacing:3px}.graphics-preparation p{font-size:12px;color:var(--muted,#777)}
